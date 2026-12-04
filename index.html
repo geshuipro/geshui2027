@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个税资料整理工具 · Android &amp; iOS 双端演示平台 (v2.6.1)</title>
+<meta name="description" content="支持 Android APK 与 iOS 描述文件双端的个人税务资料整理与界面演示工具，涵盖收入纳税明细、累计预扣自动算税、纳税记录开具预览、留言咨询与卡密级数据隔离同步。非官方独立工具，不连接真实税务系统。">
+<meta name="keywords" content="个税工具,个人所得税资料整理,收入纳税明细,纳税记录开具,Android APK,iOS描述文件,个税演示工具">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#F8FAFC;--surface:#FFFFFF;--ink:#0F172A;--muted:#475569;--subtle:#64748B;
+  --line:#E2E8F0;--brand:#2563EB;--brand-dark:#1D4ED8;--brand-soft:#EFF6FF;
+  --accent:#0EA5E9;--ok:#059669;--ok-soft:#ECFDF5;--radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Top Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{background:var(--brand);color:#fff!important;padding:8px 16px;border-radius:10px;font-weight:600;transition:background .15s}
+.nav-cta:hover{background:var(--brand-dark)}
+
+/* Hero */
+.hero{padding:64px 0 56px;background:radial-gradient(900px 420px at 82% -10%,rgba(37,99,235,.10),transparent 65%),radial-gradient(600px 360px at 10% 10%,rgba(14,165,233,.08),transparent 65%),#FFFFFF;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--brand-soft);color:var(--brand)}
+.pill.green{background:var(--ok-soft);color:var(--ok)}
+.hero h1{font-size:44px;line-height:1.18;letter-spacing:-.025em;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:16px;color:var(--muted);max-width:560px;margin-bottom:26px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.22)}
+.btn.primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--brand);color:var(--brand)}
+.sha-bar{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--subtle);max-width:100%;overflow:hidden}
+.sha-bar code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.hero-stage{display:flex;justify-content:center;gap:16px;align-items:flex-start}
+.phone-frame{width:205px;background:#0F172A;border-radius:26px;padding:8px;box-shadow:0 22px 48px rgba(15,23,42,.16)}
+.phone-frame img{width:100%;border-radius:19px;display:block}
+.phone-frame.offset{margin-top:34px}
+
+/* Sections */
+section{padding:64px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:680px;margin-bottom:34px}
+.sec-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.sec-head h2{font-size:28px;line-height:1.25;letter-spacing:-.015em;margin-bottom:8px}
+.sec-head p{font-size:15px;color:var(--muted)}
+
+/* Feature Grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:box-shadow .18s,border-color .18s}
+.card:hover{border-color:#BFDBFE;box-shadow:0 10px 26px rgba(15,23,42,.06)}
+.card-ico{width:40px;height:40px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;cursor:zoom-in;transition:transform .16s,box-shadow .16s}
+.shot:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,23,42,.08)}
+.shot img{width:100%;border-radius:10px;border:1px solid #F1F5F9;display:block}
+.shot-cap{padding:10px 4px 2px;display:flex;justify-content:space-between;align-items:center}
+.shot-cap b{font-size:14px}
+.shot-cap span{font-size:12px;color:var(--subtle)}
+
+/* Platform comparison */
+.plat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.plat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.plat-card h3{font-size:18px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.plat-tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+.plat-sub{font-size:13.5px;color:var(--subtle);margin-bottom:16px}
+.plat-list{list-style:none;display:grid;gap:10px;font-size:14px;color:var(--muted)}
+.plat-list li{padding-left:20px;position:relative}
+.plat-list li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+
+/* Download & Changelog */
+.dl-box{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.dl-box h2{font-size:26px;margin-bottom:8px}
+.dl-box p{color:#CBD5E1;font-size:14px;margin-bottom:14px}
+.dl-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#93C5FD}
+.dl-actions{display:flex;flex-direction:column;gap:10px}
+.dl-actions .btn.primary{background:#fff;color:#0F172A;box-shadow:none}
+.dl-actions .btn.primary:hover{background:#EFF6FF}
+.dl-actions .btn.ghost{border-color:rgba(255,255,255,.28);color:#fff;background:transparent}
+.dl-actions .btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* FAQ */
+.faq{display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";font-size:18px;color:var(--brand)}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.75}
+
+/* Notice banner */
+.notice{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:14px;padding:16px 20px;font-size:13px;line-height:1.75}
+
+/* Footer */
+footer{padding:36px 0 48px;color:var(--subtle);font-size:13px;border-top:1px solid var(--line);background:#fff}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-links{display:flex;gap:18px}
+.foot-links a:hover{color:var(--brand)}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(15,23,42,.82);z-index:100;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:90vh;max-width:92vw;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+
+@media(max-width:860px){
+  .hero-grid,.dl-box,.plat-grid{grid-template-columns:1fr}
+  .grid-3,.gallery{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:34px}
+  .nav-links{display:none}
+}
+@media(max-width:560px){
+  .grid-3,.gallery{grid-template-columns:1fr}
+  .phone-frame{width:155px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="">
+      <span>个税资料整理工具</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">核心能力</a>
+      <a href="#gallery">界面实拍</a>
+      <a href="#platforms">双端支持</a>
+      <a href="guide.html">使用指南</a>
+      <a href="disclaimer.html">免责声明</a>
+      <a class="nav-cta" href="#download">获取版本</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill-row">
+        <span class="pill">v2.6.1 稳定版</span>
+        <span class="pill green">Android + iOS 双端支持</span>
+      </div>
+      <h1>个人税务资料整理<br><em>清晰、可控、双端同步</em></h1>
+      <p class="lead">面向个人用户的税务资料整理与界面演示工具。支持收入纳税明细录入与累计预扣自动测算、纳税记录预览开具、个人资料管理，按卡密独立隔离数据并支持云端备份。</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/ab2391726-create/geshui2027/releases/latest">前往 Release 下载 APK</a>
+        <a class="btn secondary" href="guide.html">查看安装与使用指南</a>
+      </div>
+      <div class="sha-bar" title="v2.6.1 APK SHA256 校验值">
+        <span>SHA256</span>
+        <code>006c732cce486c8238152e7a751a2ec211c74d4a49f3f14297595defcc75c8c2</code>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="phone-frame"><img src="assets/screen-mine.png" alt="我的页面演示"></div>
+      <div class="phone-frame offset"><img src="assets/chaxun-gap-fixed.png" alt="收入纳税明细演示"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Core Features</div>
+      <h2>围绕核心场景打磨的六项能力</h2>
+      <p>聚焦“收入纳税明细”与“纳税记录开具”两条核心链路，去掉冗余入口，操作更顺手。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-ico">01</div>
+        <h3>收入纳税明细与自动算税</h3>
+        <p>按年度与月份录入工资薪金、劳务报酬等所得，填写社保四项自动合计专项扣除，并按累计预扣法实时测算月度税额。</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">02</div>
+        <h3>纳税记录开具与分级预览</h3>
+        <p>填写期间、地区、收入与社保参数，支持自定义二维码识别与低清水印预览；高清版按卡密单独授权并二次确认保存。</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">03</div>
+        <h3>卡密级数据隔离与云端备份</h3>
+        <p>每张卡密拥有独立的本地存储命名空间，同机换卡绝不串资料；增删改实时备份，换设备登录不丢记录。</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">04</div>
+        <h3>个人资料与卡片长按管理</h3>
+        <p>个人信息、家庭成员、任职受雇与银行卡集中整理；识别号默认脱敏点击查看再复制，卡片长按弹出删除确认，界面清爽自然。</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">05</div>
+        <h3>三分栏留言与明细联动</h3>
+        <p>整合「开具信息 / 收入明细 / 留言」三栏切换，支持纯留言独立提交，也支持勾选多条历史记录跨年精准跳转查看明细。</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">06</div>
+        <h3>内置更新与完整性校验</h3>
+        <p>Android 端内置版本检查与 SHA256 哈希校验，下载完成后直接拉起系统安装器，受限机型自动切浏览器下载兜底。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Interface Preview</div>
+      <h2>v2.6.1 实机界面演示</h2>
+      <p>以下截图全部采用脱敏占位测试数据，点击任意图片可放大查看细节。</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot" data-img="assets/screen-mine.png">
+        <img src="assets/screen-mine.png" alt="个人中心页面">
+        <figcaption class="shot-cap"><b>个人中心（我的）</b><span>自适应校准排版</span></figcaption>
+      </figure>
+      <figure class="shot" data-img="assets/chaxun-gap-fixed.png">
+        <img src="assets/chaxun-gap-fixed.png" alt="收入纳税明细列表">
+        <figcaption class="shot-cap"><b>收入纳税明细</b><span>按年汇总与筛选</span></figcaption>
+      </figure>
+      <figure class="shot" data-img="assets/screen-detail.png">
+        <img src="assets/screen-detail.png" alt="收入纳税明细详情">
+        <figcaption class="shot-cap"><b>明细详情</b><span>收入与扣除拆解</span></figcaption>
+      </figure>
+      <figure class="shot" data-img="assets/liuyan-A.png">
+        <img src="assets/liuyan-A.png" alt="纳税记录开具信息">
+        <figcaption class="shot-cap"><b>开具信息设置</b><span>权益与参数一键保存</span></figcaption>
+      </figure>
+      <figure class="shot" data-img="assets/screen-entry.png">
+        <img src="assets/screen-entry.png" alt="收入明细录入表单">
+        <figcaption class="shot-cap"><b>收入明细录入</b><span>社保四项自动合计</span></figcaption>
+      </figure>
+      <figure class="shot" data-img="assets/liuyan-C.png">
+        <img src="assets/liuyan-C.png" alt="留言咨询与记录联动">
+        <figcaption class="shot-cap"><b>留言咨询</b><span>支持独立留言与多选查看</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="platforms">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Cross Platform</div>
+      <h2>Android 与 iOS 双端方案对比</h2>
+      <p>同一卡密体系、同一套资料同步规则，按手机系统按需选用。</p>
+    </div>
+    <div class="plat-grid">
+      <div class="plat-card">
+        <h3>Android 安装包 <span class="plat-tag">APK v2.6.1</span></h3>
+        <p class="plat-sub">适配 Android 7.0 及以上机型，独立安装包运行。</p>
+        <ul class="plat-list">
+          <li>轻量化安装包，体积精简、启动流畅</li>
+          <li>支持直接保存纳税记录图片至系统相册</li>
+          <li>内置版本检查、SHA256 校验与系统安装器拉起</li>
+          <li>支持云端数据同步与在线增量更新，免频繁重装</li>
+        </ul>
+      </div>
+      <div class="plat-card">
+        <h3>iOS 桌面快捷版 <span class="plat-tag">WebClip 描述文件</span></h3>
+        <p class="plat-sub">免越狱、免掉签，通过 Safari 安装桌面描述文件。</p>
+        <ul class="plat-list">
+          <li>全屏无地址栏沉浸体验，随服务端自动热更新</li>
+          <li>无需重复重装描述文件，页面升级自动同步</li>
+          <li>与 Android 端共用卡密与云端备份数据</li>
+          <li>按 iOS 系统字体与安全区深度校准排版</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <div class="dl-box">
+      <div>
+        <h2>获取 v2.6.1 安装包与授权支持</h2>
+        <p>Android 端建议通过 GitHub Releases 下载并核对 SHA256 校验值；iOS 端描述文件及卡密开通/高清解锁请联系维护人员获取。</p>
+        <div class="dl-meta">
+          <span>当前版本：v2.6.1 (versionCode 257)</span>
+          <span>体积：约 26.2 MB</span>
+          <span>联系 QQ：3484926386</span>
+        </div>
+      </div>
+      <div class="dl-actions">
+        <a class="btn primary" href="https://github.com/ab2391726-create/geshui2027/releases/latest">GitHub Releases 下载 APK</a>
+        <a class="btn ghost" href="guide.html">安装教程与常见问题</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>换卡密或换手机后，资料会串号或丢失吗？</summary>
+        <p>不会。应用采用按卡密隔离的本地存储命名空间，同机切换不同卡密时互不干扰；每次保存个人信息、家庭成员、银行卡、任职受雇或收入明细都会自动触发云端备份。</p>
+      </details>
+      <details>
+        <summary>为什么有些卡密显示“未解锁”？怎么开通高清？</summary>
+        <p>每张卡密的预览试用次数与高清权限均独立管理。未开通高清的卡密仅提供带水印预览图；如需开通高清或重置次数，请携带卡密联系 QQ 3484926386 在后台单独开通。</p>
+      </details>
+      <details>
+        <summary>任职受雇、家庭成员、银行卡录入后怎么删除？</summary>
+        <p>为保证界面干净简洁，卡片右上角默认不展示红色“删除”字样；只需<strong>长按对应卡片约 0.5 秒</strong>，即可弹出删除确认窗口。</p>
+      </details>
+      <details>
+        <summary>iOS 端每次更新都要重新安装描述文件吗？</summary>
+        <p>不需要。描述文件仅提供全屏桌面入口，页面由服务端下发，版本升级后刷新或重新打开即可自动获得最新页面。</p>
+      </details>
+    </div>
+
+    <div class="notice" style="margin-top:28px;">
+      <strong>独立声明：</strong>本工具为个人独立维护的税务资料整理与界面演示软件，与国家税务总局、电子税务局及任何政府部门无任何隶属、合作或授权关系。应用不接入真实税务申报系统，所有计算结果与展示界面仅作个人记录与演示参考，详情请阅读 <a href="disclaimer.html" style="text-decoration:underline;font-weight:600;">完整免责声明</a>。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 个税资料整理工具 · 非官方独立项目 · 联系 QQ：3484926386</div>
+    <div class="foot-links">
+      <a href="guide.html">使用指南</a>
+      <a href="disclaimer.html">免责声明</a>
+      <a href="https://github.com/ab2391726-create/geshui2027">GitHub 仓库</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img id="lbImg" src="" alt="预览大图"></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbImg');
+  document.querySelectorAll('.shot[data-img]').forEach(function(el){
+    el.addEventListener('click',function(){ img.src=el.getAttribute('data-img'); lb.classList.add('on'); });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>

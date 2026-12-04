@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用指南 · 个税资料整理工具 (v2.6.1)</title>
+<meta name="description" content="个税资料整理工具 Android APK 安装、iOS 描述文件安装、卡密激活、收入明细录入与纳税记录开具操作指引。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#F8FAFC;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#2563EB;--soft:#EFF6FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+a{color:var(--brand);text-decoration:none}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top-in{height:58px;display:flex;align-items:center;justify-content:space-between}
+.top-in b{font-size:16px}
+main{padding:36px 0 60px}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:18px}
+.box h2{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.box h2 span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--brand);font-size:13px}
+ol,ul{padding-left:20px;color:var(--muted);font-size:14.5px;display:grid;gap:8px}
+code{background:#F1F5F9;padding:2px 6px;border-radius:5px;font-size:13px;color:var(--ink)}
+.tip{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:13.5px;color:#1E40AF}
+footer{padding:24px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <b>使用指南 · v2.6.1</b>
+    <div style="display:flex;gap:16px;font-size:14px;">
+      <a href="index.html">返回首页</a>
+      <a href="disclaimer.html">免责声明</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>安装与使用指南</h1>
+  <p class="sub">涵盖 Android 安装包、iOS 桌面描述文件、日常资料录入与纳税记录开具流程。</p>
+
+  <section class="box">
+    <h2><span>1</span>Android 端安装与版本更新</h2>
+    <ol>
+      <li>前往 <a href="https://github.com/ab2391726-create/geshui2027/releases/latest">GitHub Releases</a> 下载最新 <code>v2.6.1</code> APK 安装包，核对 SHA256：<code>006c732cce486c8238152e7a751a2ec211c74d4a49f3f14297595defcc75c8c2</code>。</li>
+      <li>首次安装时按系统提示开启“允许安装未知来源应用”。</li>
+      <li>从 v2.5.5 起支持在「我的 → 关于&amp;更新」中直接检查并拉起系统安装器覆盖升级；若部分系统限制内置下载，会自动转交浏览器下载。</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2><span>2</span>iOS 端描述文件安装</h2>
+    <ol>
+      <li>使用 iPhone 自带 <strong>Safari 浏览器</strong> 打开获取到的 <code>.mobileconfig</code> 描述文件链接，点击“允许”下载配置描述文件。</li>
+      <li>打开手机「设置 → 通用 → VPN与设备管理」，找到「个人所得税」描述文件，点击右上角“安装”并输入锁屏密码完成安装。</li>
+      <li>返回主屏幕打开「个人所得税」图标，输入授权卡密即可使用；后续服务端升级页面无需重新安装描述文件。</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2><span>3</span>个人资料与长按删除技巧</h2>
+    <ul>
+      <li><strong>姓名与证件</strong>：在「我的 → 个人信息」修改姓名、出生日期、性别与地址后自动同步云端；纳税人识别号默认脱敏并显示“查看”，点击展开后再点“复制”。</li>
+      <li><strong>家庭成员 / 任职受雇 / 银行卡</strong>：点击底部按钮新增；若需删除已有条目，<strong>长按对应卡片约 0.5 秒</strong> 即可弹出删除确认框。</li>
+      <li><strong>界面微调</strong>：默认已针对主流手机尺寸自动适配；如需微调，可在「我要咨询 → 留言咨询 → 收入明细」底部临时打开对应微调开关。</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2><span>4</span>收入明细录入与纳税记录开具</h2>
+    <ol>
+      <li>进入「我的 → 我要咨询 → 留言咨询」，切换到 <strong>收入明细</strong> 标签，填写所属年月、扣缴义务人、收入额与社保四项，系统会自动计算本月已申报税额并保存。</li>
+      <li>切换到 <strong>开具信息</strong> 标签，填好姓名、身份证号、起止期间、地区、月收入与社保参数并点击“保存信息”，再点击“去开具纳税记录”生成预览。</li>
+      <li>未解锁高清的卡密仅可查看带水印低清预览图；如需高清版或修改后重开，请携带卡密联系维护人员（QQ：3484926386）。</li>
+    </ol>
+    <div class="tip">提示：如遇旧缓存界面未刷新，可在浏览器中下拉刷新或清除页面缓存后重新进入。</div>
+  </section>
+</main>
+<footer><a href="index.html">返回产品首页</a> · <a href="disclaimer.html">免责声明</a> · 联系 QQ：3484926386</footer>
+</body>
+</html>
