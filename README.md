@@ -2,10 +2,10 @@
 
 > 面向个人用户的税务资料整理与界面演示工具，支持 **Android APK** 与 **iOS 桌面描述文件** 双端使用。非官方独立项目，不接入真实税务申报系统，所有计算与界面仅作资料整理与演示参考。
 
-- **在线展示页**：<https://ab2391726-create.github.io/geshui2027/>
-- **使用指南**：<https://ab2391726-create.github.io/geshui2027/guide.html>
-- **免责声明**：<https://ab2391726-create.github.io/geshui2027/disclaimer.html>
-- **安装包下载**：<https://github.com/ab2391726-create/geshui2027/releases/latest>
+- **在线展示页**：<https://geshuipro.github.io/geshui2027/>
+- **使用指南**：<https://geshuipro.github.io/geshui2027/guide.html>
+- **免责声明**：<https://geshuipro.github.io/geshui2027/disclaimer.html>
+- **安装包下载**：<https://github.com/geshuipro/geshui2027/releases/latest>
 
 ## 界面实拍（演示数据）
 
@@ -42,7 +42,7 @@
 | 版本号 | `v2.6.1`（`versionCode: 261`） |
 | 适用平台 | Android 7.0+ / iOS Safari（描述文件） |
 | APK SHA256 | `4e0add01903cc199958eaec173266ee65e4133099fb475040d48f48d64dd1398` |
-| 下载渠道 | [GitHub Releases](https://github.com/ab2391726-create/geshui2027/releases/latest) |
+| 下载渠道 | [GitHub Releases](https://github.com/geshuipro/geshui2027/releases/latest) |
 
 ## 免责与联系
 

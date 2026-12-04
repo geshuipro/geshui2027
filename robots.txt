@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ab2391726-create.github.io/geshui2027/sitemap.xml
+Sitemap: https://geshuipro.github.io/geshui2027/sitemap.xml
