@@ -87,6 +87,24 @@ section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px s
 .plat-list li{padding-left:20px;position:relative}
 .plat-list li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
 
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
+.price-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.price-card.featured{border:1.5px solid var(--brand);box-shadow:0 12px 32px rgba(22,119,255,.1)}
+.price-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.price-top h3{font-size:19px}
+.price-badge{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:600;background:var(--brand-soft);color:var(--brand)}
+.price-badge.opt{background:#F1F5F9;color:var(--muted)}
+.price-amount{display:flex;align-items:baseline;gap:4px;margin:8px 0 6px}
+.price-amount .yen{font-size:18px;font-weight:700;color:var(--brand)}
+.price-amount .num{font-size:38px;font-weight:800;letter-spacing:-1px;color:var(--text);line-height:1}
+.price-amount .unit{font-size:14px;color:var(--subtle);margin-left:2px}
+.price-desc{font-size:13.5px;color:var(--subtle);margin-bottom:18px}
+.price-foot{margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price-foot b{color:var(--brand)}
+.price-tip{margin-top:18px;text-align:center;font-size:13px;color:var(--subtle)}
+
 /* Download & Changelog */
 .dl-box{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
 .dl-box h2{font-size:26px;margin-bottom:8px}
@@ -121,7 +139,7 @@ footer{padding:36px 0 48px;color:var(--subtle);font-size:13px;border-top:1px sol
 .lb img{max-height:90vh;max-width:92vw;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 
 @media(max-width:860px){
-  .hero-grid,.dl-box,.plat-grid{grid-template-columns:1fr}
+  .hero-grid,.dl-box,.plat-grid,.price-grid{grid-template-columns:1fr}
   .grid-3,.gallery{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:34px}
   .nav-links{display:none}
@@ -144,6 +162,7 @@ footer{padding:36px 0 48px;color:var(--subtle);font-size:13px;border-top:1px sol
       <a href="#features">核心能力</a>
       <a href="#gallery">界面实拍</a>
       <a href="#platforms">双端支持</a>
+      <a href="#pricing">授权方案</a>
       <a href="guide.html">使用指南</a>
       <a href="disclaimer.html">免责声明</a>
       <a class="nav-cta" href="#download">获取版本</a>
@@ -286,15 +305,72 @@ footer{padding:36px 0 48px;color:var(--subtle);font-size:13px;border-top:1px sol
   </div>
 </section>
 
-<section id="download" class="alt">
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Pricing &amp; Activation</div>
+      <h2>授权方案与开通说明</h2>
+      <p>按需开通，费用透明；所有卡密发放与权限解锁均由管理员人工核验办理。</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <div class="price-top">
+          <h3>年度完整版授权</h3>
+          <span class="price-badge">APP 全功能</span>
+        </div>
+        <div class="price-amount">
+          <span class="yen">¥</span>
+          <span class="num">180</span>
+          <span class="unit">/ 年</span>
+        </div>
+        <p class="price-desc">全年完整使用时长，Android / iOS 双端通用，无水印无限制。</p>
+        <ul class="plat-list">
+          <li>APP 使用期间界面无水印，不限数据录入条数</li>
+          <li>完整开放收入纳税明细、累计预扣测算、个人资料、任职受雇、家庭成员、银行卡与留言模块</li>
+          <li>卡密独立命名空间隔离，支持自动云端同步备份</li>
+          <li>后续界面优化与小版本修复在线同步，免频繁重装</li>
+        </ul>
+        <div class="price-foot">
+          <span>开通方式：人工发卡激活</span>
+          <b>联系管理员 QQ：3484926386</b>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-top">
+          <h3>完税记录高清解锁</h3>
+          <span class="price-badge opt">独立解锁项</span>
+        </div>
+        <div class="price-amount">
+          <span class="yen">¥</span>
+          <span class="num">150</span>
+          <span class="unit">/ 项</span>
+        </div>
+        <p class="price-desc">按卡密单独开通「纳税记录开具（完税）」高清无水印导出权限。</p>
+        <ul class="plat-list">
+          <li>解锁完税记录高清无水印成图导出与相册直存</li>
+          <li>支持自定义所属期间、地区、收入与二维码识别参数</li>
+          <li>未解锁卡密仅支持带水印低清预览，解锁后即时生效</li>
+          <li>按卡密独立绑定管理，支持管理员后台协助核验</li>
+        </ul>
+        <div class="price-foot">
+          <span>开通方式：提供卡密后台解锁</span>
+          <b>联系管理员 QQ：3484926386</b>
+        </div>
+      </div>
+    </div>
+    <p class="price-tip">注：本页仅作方案说明，不设在线自助支付；开通年度授权或解锁完税高清，请直接联系管理员（QQ：3484926386）核验办理。</p>
+  </div>
+</section>
+
+<section id="download">
   <div class="wrap">
     <div class="dl-box">
       <div>
         <h2>获取 v2.6.1 安装包与授权支持</h2>
-        <p>Android 端建议通过 GitHub Releases 下载并核对 SHA256 校验值；iOS 端描述文件及卡密开通/高清解锁请联系维护人员获取。</p>
+        <p>Android 端建议通过 GitHub Releases 下载并核对 SHA256 校验值；iOS 端描述文件、年度授权开通及完税高清解锁请联系管理员办理。</p>
         <div class="dl-meta">
-          <span>当前版本：v2.6.1 (versionCode 257)</span>
-          <span>体积：约 26.2 MB</span>
+          <span>当前版本：v2.6.1 (versionCode 261)</span>
+          <span>体积：约 69 KB</span>
           <span>联系 QQ：3484926386</span>
         </div>
       </div>
