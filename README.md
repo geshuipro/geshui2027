@@ -5,7 +5,7 @@
 <h1 align="center">个税模拟器（v3.0.1）</h1>
 
 <p align="center">
-  完税记录 · 社保参保证明 · 收入纳税明细 · 离职/在职证明 <b>四合一云端演示模拟器</b><br>
+  完税记录 · 社保参保证明 · 收入纳税明细 · 离职/在职证明 <b>Android &amp; iOS 双端四合一云端演示模拟器</b><br>
   <a href="https://github.com/geshuipro/geshui2027/releases/latest"><b>下载 v3.0.1 安装包 (68.5 KB)</b></a> ·
   <a href="https://geshuipro.github.io/geshui2027/"><b>在线展示页</b></a> ·
   <a href="https://geshuipro.github.io/geshui2027/guide.html"><b>使用指南</b></a> ·
@@ -44,7 +44,7 @@
 - **02 社保参保证明**：涵盖多省市参保版式与分段任职录入，快速生成参保明细预览。
 - **03 收入纳税明细**：按年度、月份统计收入与社保扣除项，支持逐月详情拆解查看。
 - **04 离职 / 在职证明**：表单化编辑在职与离职证明，支持高清 PNG / PDF 导出保存。
-- **免费试用体验**：使用邮箱注册登录即可在线体验全部 4 项功能并点击放大看图，确认效果满意再开通。
+- **Android + iOS 双端原生适配**：Android 提供 **68.5 KB** 轻量化安装包，iOS 提供免越狱桌面描述文件（WebClip），服务端按设备自动下发对应安全区排版与保存方式，共用同一邮箱账号与 4 项权益。
 
 ---
 
@@ -69,9 +69,9 @@
 
 ## 快速开始与校验
 
-1. 前往 [Releases](https://github.com/geshuipro/geshui2027/releases/latest) 下载 `geshui_v3.0.1_online.apk`（**68.5 KB**，如曾装过其他签名旧测试包请先卸载）
-2. 打开后使用邮箱注册登录，在「我的 → 帮助中心 → 功能简介」进入 4 项核心功能免费带水印预览
-3. 如需无水印高清保存，进入「开通权益」选择对应方案并联系客服 QQ **3484926386** 办理
+1. **Android 端**：前往 [Releases](https://github.com/geshuipro/geshui2027/releases/latest) 下载 `geshui_v3.0.1_online.apk`（**68.5 KB**，如曾装过其他签名旧测试包请先卸载）
+2. **iOS 端**：联系客服 QQ **3484926386** 获取 `geshui_ios_v3.0.1.mobileconfig` 描述文件，用 Safari 打开并在「设置 → 通用 → VPN与设备管理」安装，免越狱全屏使用
+3. 打开后使用邮箱注册登录，在「我的 → 帮助中心 → 功能简介」进入 4 项核心功能免费带水印预览，需无水印高清保存可在「开通权益」选择方案办理
 
 - **版本**：`v3.0.1`（`versionCode: 301`）
 - **SHA256**：`1decd430bd617669777f20a69c16bf028948994f80ae2997d6031818877b7f8b`
