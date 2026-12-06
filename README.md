@@ -1,4 +1,4 @@
-# 个税模拟器（v3.0.0）
+# 个税模拟器（v3.0.1）
 
 > 面向个人用户的资料整理与界面演示工具，支持 **Android 安装包** 与 **云端网页版** 使用。非官方独立项目，不接入真实政务/税务申报系统，所有页面与成图仅作资料整理与演示参考。
 
@@ -9,13 +9,13 @@
 
 ## 界面实拍（演示数据）
 
-| 个人中心（我的） | 收入纳税明细 | 明细详情 |
+| 邮箱注册登录 | 4 项权益总入口 | 开通权益与套餐 |
 | :---: | :---: | :---: |
-| ![我的](assets/screen-mine.png) | ![明细](assets/chaxun-gap-fixed.png) | ![详情](assets/screen-detail.png) |
+| ![登录](assets/screen-auth.png) | ![应用简介](assets/screen-about.png) | ![套餐](assets/screen-pay.png) |
 
-| 开具信息设置 | 收入明细录入 | 留言咨询 |
+| 应用首页 | 离职 / 在职证明（水印预览） | 收入纳税明细 |
 | :---: | :---: | :---: |
-| ![开具](assets/liuyan-A.png) | ![录入](assets/screen-entry.png) | ![留言](assets/liuyan-C.png) |
+| ![首页](assets/screen-sb.png) | ![证明](assets/screen-proof.png) | ![明细](assets/chaxun-gap-fixed.png) |
 
 ## 4 项核心权益
 
@@ -41,13 +41,13 @@
 
 > **补次说明**：开通会员即赠**首份免费无水印保存额度（4 项权益任选其一）**；如需对首次使用的同一权益进行本人修改重做，联系管理员 QQ `3484926386` 核实后**免费补发次数**，无需二次付费。
 
-## 版本与校验（v3.0.0）
+## 版本与校验（v3.0.1）
 
 | 项目 | 说明 |
 | --- | --- |
-| 版本号 | `v3.0.0`（`versionCode: 300`） |
-| 安装包体积 | `68.5 KB`（轻量化联网版） |
-| APK SHA256 | `d793405907d0929d674d9f90112f2fad14b9e71117035c47ac30838a7a6837aa` |
+| 版本号 | `v3.0.1`（`versionCode: 301`） |
+| 安装包体积 | `68.5 KB`（轻量化联网安全版） |
+| APK SHA256 | `1decd430bd617669777f20a69c16bf028948994f80ae2997d6031818877b7f8b` |
 | 下载渠道 | [GitHub Releases](https://github.com/geshuipro/geshui2027/releases/latest) |
 
 ## 免责与联系
