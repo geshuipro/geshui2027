@@ -26,7 +26,7 @@
   <td align="center" width="25%"><img src="assets/screen-pay.png" alt="会员权益方案" width="185"><br><sub><b>权益方案页</b></sub></td>
 </tr>
 <tr>
-  <td align="center" width="25%"><img src="assets/chaxun-v3.png" alt="收入纳税明细" width="185"><br><sub><b>收入纳税明细（iOS 校准）</b></sub></td>
+  <td align="center" width="25%"><img src="assets/chaxun-gap-fixed.png" alt="收入纳税明细" width="185"><br><sub><b>收入纳税明细</b></sub></td>
   <td align="center" width="25%"><img src="assets/console-tax.png" alt="4 标签录入控制台" width="185"><br><sub><b>4 标签数据控制台</b></sub></td>
   <td align="center" width="25%"><img src="assets/console-display.png" alt="可视化显示设置" width="185"><br><sub><b>可视化显示设置</b></sub></td>
   <td align="center" width="25%"><img src="assets/tuner-mine.png" alt="1px 磨砂精调器" width="185"><br><sub><b>1px 透视精调器</b></sub></td>
