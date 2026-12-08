@@ -2,10 +2,10 @@
   <img src="assets/social-preview.png" alt="个税模拟器 2027" width="100%">
 </p>
 
-<h1 align="center">个税模拟器（v3.0.1）</h1>
+<h1 align="center">个税模拟器 · 个人所得税模拟器 · 个税 App 模拟器（v3.0.1）</h1>
 
 <p align="center">
-  完税记录 · 社保参保证明 · 收入纳税明细 · 离职/在职证明 <b>Android &amp; iOS 双端四合一云端演示模拟器</b><br>
+  个人所得税模拟器 / 个税 App 模拟器（2026-2027）：完税记录 · 社保参保证明 · 收入纳税明细 · 离职/在职证明 <b>Android &amp; iOS 双端四合一云端演示模拟器</b><br>
   <a href="https://github.com/geshuipro/geshui2027/releases/latest"><b>下载 v3.0.1 安装包 (68.5 KB)</b></a> ·
   <a href="https://geshuipro.github.io/geshui2027/"><b>在线展示页</b></a> ·
   <a href="https://geshuipro.github.io/geshui2027/guide.html"><b>使用指南</b></a> ·
