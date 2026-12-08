@@ -25,6 +25,12 @@
   <td align="center" width="25%"><img src="assets/screen-auth.png" alt="邮箱登录注册" width="185"><br><sub><b>邮箱登录 / 注册</b></sub></td>
   <td align="center" width="25%"><img src="assets/screen-pay.png" alt="会员权益方案" width="185"><br><sub><b>权益方案页</b></sub></td>
 </tr>
+<tr>
+  <td align="center" width="25%"><img src="assets/chaxun-v3.png" alt="收入纳税明细" width="185"><br><sub><b>收入纳税明细（iOS 校准）</b></sub></td>
+  <td align="center" width="25%"><img src="assets/console-tax.png" alt="4 标签录入控制台" width="185"><br><sub><b>4 标签数据控制台</b></sub></td>
+  <td align="center" width="25%"><img src="assets/console-display.png" alt="可视化显示设置" width="185"><br><sub><b>可视化显示设置</b></sub></td>
+  <td align="center" width="25%"><img src="assets/tuner-mine.png" alt="1px 磨砂精调器" width="185"><br><sub><b>1px 透视精调器</b></sub></td>
+</tr>
 </table>
 
 ## 成品文档预览（未开通带「示例演示」水印 · 开通后无水印导出）
@@ -45,6 +51,13 @@
 - **03 收入纳税明细**：按年度、月份统计收入与社保扣除项，支持逐月详情拆解查看。
 - **04 离职 / 在职证明**：表单化编辑在职与离职证明，支持高清 PNG / PDF 导出保存。
 - **Android + iOS 双端原生适配**：Android 提供 **68.5 KB** 轻量化安装包，iOS 提供免越狱桌面描述文件（WebClip），服务端按设备自动下发对应安全区排版与保存方式，共用同一邮箱账号与 4 项权益。
+
+### v3.0.1 最新体验升级
+
+- **全新 4 标签数据控制台**：将「留言咨询」重构为 **明细录入 / 个人与专项 / 显示设置 / 留言记录** 4 段式面板，置顶「一键智能粘贴识别」并自动按 2026 累计预扣法算税。
+- **可视化显示设置 & 实时预览**：支持开关「显示完整公司名」或 `− / +` 调节截断字数并实时预览效果，同时支持首页年度汇算横幅 3 态切换。
+- **低遮挡 1px 透视精调器**：首页与我的页统一升级磨砂分组微调浮层，支持 `− / +` 1px 精准步进、点击数值单项复位与「透视」半透明查看遮挡区。
+- **全量参数云端同步 & 切号隔离**：资料、明细与全部界面微调参数跟随注册邮箱自动跨设备同步，切换或退出账号时自动清空本地缓存防止串数据。
 
 ---
 
