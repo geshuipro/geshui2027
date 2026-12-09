@@ -21,9 +21,9 @@
 <table>
 <tr>
   <td align="center" width="25%"><img src="assets/screen-sb.png" alt="应用首页" width="185"><br><sub><b>应用首页</b></sub></td>
-  <td align="center" width="25%"><img src="assets/screen-guide.png" alt="功能与价格导航" width="185"><br><sub><b>功能与价格导航</b></sub></td>
+  <td align="center" width="25%"><img src="assets/screen-guide-clean.png" alt="功能与价格导航" width="185"><br><sub><b>功能与价格导航</b></sub></td>
   <td align="center" width="25%"><img src="assets/screen-auth.png" alt="邮箱登录注册" width="185"><br><sub><b>邮箱登录 / 注册</b></sub></td>
-  <td align="center" width="25%"><img src="assets/screen-pay.png" alt="会员权益方案" width="185"><br><sub><b>权益方案页</b></sub></td>
+  <td align="center" width="25%"><img src="assets/screen-pay-clean.png" alt="会员权益方案" width="185"><br><sub><b>权益方案页</b></sub></td>
 </tr>
 <tr>
   <td align="center" width="25%"><img src="assets/chaxun-gap-fixed.png" alt="收入纳税明细" width="185"><br><sub><b>收入纳税明细</b></sub></td>
