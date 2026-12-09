@@ -5,7 +5,7 @@
 <h1 align="center">个税模拟器 · 个人所得税模拟器 · 个税 App 模拟器（v3.0.1）</h1>
 
 <p align="center">
-  个人所得税模拟器 / 个税 App 模拟器（2026-2027）：完税记录 · 社保参保证明 · 收入纳税明细 · 离职/在职证明 <b>Android &amp; iOS 双端四合一云端演示模拟器</b><br>
+  个人所得税模拟器 / 个税 App 模拟器（2026-2027）：完税记录 · 上海等 14 省市社保参保证明 · 收入纳税明细 · 离职/在职证明 · 模板定制 <b>Android &amp; iOS 双端五合一云端演示模拟器</b><br>
   <a href="https://github.com/geshuipro/geshui2027/releases/latest"><b>下载 v3.0.1 安装包 (68.5 KB)</b></a> ·
   <a href="https://geshuipro.github.io/geshui2027/"><b>在线展示页</b></a> ·
   <a href="https://geshuipro.github.io/geshui2027/guide.html"><b>使用指南</b></a> ·
@@ -21,7 +21,7 @@
 <table>
 <tr>
   <td align="center" width="25%"><img src="assets/screen-sb.png" alt="应用首页" width="185"><br><sub><b>应用首页</b></sub></td>
-  <td align="center" width="25%"><img src="assets/screen-about.png" alt="4 项权益总入口" width="185"><br><sub><b>4 项权益总入口</b></sub></td>
+  <td align="center" width="25%"><img src="assets/screen-guide.png" alt="功能与价格导航" width="185"><br><sub><b>功能与价格导航</b></sub></td>
   <td align="center" width="25%"><img src="assets/screen-auth.png" alt="邮箱登录注册" width="185"><br><sub><b>邮箱登录 / 注册</b></sub></td>
   <td align="center" width="25%"><img src="assets/screen-pay.png" alt="会员权益方案" width="185"><br><sub><b>权益方案页</b></sub></td>
 </tr>
